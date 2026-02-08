@@ -38,6 +38,14 @@ Route::middleware('auth')->group(function () {
         Route::get('/dashboard', [OpnameController::class, 'dashboard'])->name('dashboard');
         Route::get('/riwayat', [OpnameController::class, 'history'])->name('history');
         Route::get('/laporan', [OpnameController::class, 'report'])->name('report');
+
+        Route::get('/', [OpnameController::class, 'index'])->name('index');
+        Route::get('/create', [OpnameController::class, 'create'])->name('create');
+        Route::post('/', [OpnameController::class, 'store'])->name('store');
+        Route::get('/{opname}', [OpnameController::class, 'show'])->name('show');
+        Route::put('/{opname}', [OpnameController::class, 'update'])->name('update');
+        Route::delete('/{opname}', [OpnameController::class, 'destroy'])->name('destroy');
+        Route::get('/{opname}/print', [OpnameController::class, 'print'])->name('print');
     });
 
     // Finance Routes
